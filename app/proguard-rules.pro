@@ -1,0 +1,1 @@
+-keep class com.sp1ngisnowbuildingandroidappswtf.fragroot.NativeExploitBridge { *; }
