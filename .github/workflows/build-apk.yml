@@ -21,12 +21,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK & NDK
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           api-level: 35
-          ndk-version: "27.1.12297006"
-          cmake-version: "3.22.1"
 
       - name: Grant execute permission on Gradle wrapper
         run: chmod +x ./gradlew
