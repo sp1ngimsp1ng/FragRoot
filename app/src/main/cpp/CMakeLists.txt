@@ -3,6 +3,31 @@ project("fragroot" C)
 
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/ko")
 
+find_library(log-lib log)
+
+add_executable(
+    splicehelper
+    splicehelper.c
+)
+
+set_target_properties(splicehelper PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_CURRENT_SOURCE_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_SOURCE_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${CMAKE_CURRENT_SOURCE_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${CMAKE_CURRENT_SOURCE_DIR}"
+)
+
+target_include_directories(splicehelper PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_link_libraries(
+    splicehelper
+    PRIVATE
+    ${log-lib}
+)
+
 set(FRAGROOT_INCBIN_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/splicehelper"
     "${CMAKE_CURRENT_SOURCE_DIR}/ko/fragroot-android12-5.10.ko"
@@ -30,11 +55,11 @@ add_library(
     hook_stubs.c
 )
 
+add_dependencies(fragroot_native splicehelper)
+
 target_include_directories(fragroot_native PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
-
-find_library(log-lib log)
 
 target_link_libraries(
     fragroot_native
