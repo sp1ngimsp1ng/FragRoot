@@ -13,7 +13,7 @@
 
 ## Overview
 
-FragRoot is a standalone Android privilege escalation utility that requires **no PC** and **no unlocked bootloader**. Currently in active development, it exploits a kernel-level memory corruption vulnerability to grant temporary `root` privileges directly on the device. Because all modifications reside strictly in volatile memory (RAM), rebooting the device cleanly reverts it to its original stock state.
+FragRoot is a standalone Android privilege escalation utility that requires **no PC** and **no unlocked bootloader**. Currently in active development, it exploits a kernel-level vulnerability to grant temporary `root` privileges directly on the device. Because all modifications reside strictly in volatile memory (RAM), rebooting the device cleanly reverts it to its original stock state.
 
 ---
 
